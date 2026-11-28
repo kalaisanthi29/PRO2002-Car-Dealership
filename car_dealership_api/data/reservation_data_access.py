@@ -1,4 +1,4 @@
-
+from contextlib import closing
 from .db import connect
 
 
@@ -11,7 +11,7 @@ class ReservationDataAccess:
 
     def create_reservation(self, user_id, car_id, reservation_date):
         """Create a new reservation and return its ID."""
-        with connect(self.db_path) as conn:
+        with closing(connect(self.db_path)) as conn, conn:
             cursor = conn.execute(
                 """
                 INSERT INTO reservations
@@ -24,7 +24,7 @@ class ReservationDataAccess:
 
     def get_reservation_by_id(self, reservation_id):
         """Retrieve a reservation by ID, or None if not found."""
-        with connect(self.db_path) as conn:
+        with closing(connect(self.db_path)) as conn, conn:
             cursor = conn.execute(
                 """
                 SELECT * FROM reservations
@@ -37,7 +37,7 @@ class ReservationDataAccess:
 
     def update_reservation_status(self, reservation_id, status):
         """Update a reservation's status and return whether it was found."""
-        with connect(self.db_path) as conn:
+        with closing(connect(self.db_path)) as conn, conn:
             cursor = conn.execute(
                 """
                 UPDATE reservations
@@ -50,7 +50,7 @@ class ReservationDataAccess:
 
     def has_active_reservation(self, car_id):
         """Check whether a car has an active reservation."""
-        with connect(self.db_path) as conn:
+        with closing(connect(self.db_path)) as conn, conn:
             cursor = conn.execute(
                 """
                 SELECT 1 FROM reservations
