@@ -2,6 +2,7 @@
 import sqlite3
 from pathlib import Path
 from typing import Iterator, Optional
+from contextlib import contextmanager, closing
 
 #
 DB_FILE = Path(__file__).resolve().parent / "dealership.db"
@@ -17,3 +18,10 @@ def connect(db_path: Optional[str] = None) -> sqlite3.Connection:
 def row_to_dicts(rows: Iterator[sqlite3.Row]) -> list[dict]:
     """"""
     return [dict(row) for row in rows]
+
+@contextmanager
+def transaction(db_path=None):
+    """Manage a database transaction and close the connection."""
+    with closing(connect(db_path)) as conn, conn:
+        conn.execute("BEGIN IMMEDIATE")
+        yield conn

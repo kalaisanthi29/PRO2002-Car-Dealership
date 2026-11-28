@@ -18,23 +18,22 @@ class CarDataAccess:
 
         return [Car(**dict(row)) for row in rows]
 
-    def update_car_status(self, car_id, status):
-        """Update a car's availability status in the database.
+    def update_car_status(self, car_id, status, conn=None):
+        """Update a car's availability status."""
 
-        Args:
-            car_id: The ID of the car to update.
-            status: The new availability status (1 or 0).
+        if conn is None:
+            with closing(connect(self.db_path)) as connection, connection:
+                return self.update_car_status(
+                    car_id, status, connection
+                )
 
-        Returns:
-            True if a car was updated, otherwise False.
-        """
-        with closing(connect(self.db_path)) as conn, conn:
-            cursor = conn.execute(
-                """
-                UPDATE cars
-                SET car_status = ?
-                WHERE car_id = ?
-                """,
-                (status, car_id)
-            )
-            return cursor.rowcount > 0
+        cursor = conn.execute(
+            """
+            UPDATE cars
+            SET car_status = ?
+            WHERE car_id = ?
+            """,
+            (status, car_id)
+        )
+
+        return cursor.rowcount > 0
