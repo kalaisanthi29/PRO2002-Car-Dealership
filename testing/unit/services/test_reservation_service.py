@@ -1,3 +1,4 @@
+import pytest
 from unittest.mock import Mock
 from car_dealership_api.services.reservation_service import ReservationService
 
@@ -101,4 +102,32 @@ def test_failed_status_change_does_not_notify_observer():
     result = service.update_reservation_status(1, "Confirmed")
 
     assert result is False
+    observer.update.assert_not_called()
+
+def test_missing_reservation_does_not_notify_observer():
+    data_access = Mock()
+    data_access.get_reservation_by_id.return_value = None
+
+    service = ReservationService(data_access)
+    observer = Mock()
+
+    service.attach(observer)
+
+    result = service.update_reservation_status(999, "Confirmed")
+
+    assert result is False
+    data_access.update_reservation_status.assert_not_called()
+    observer.update.assert_not_called()
+
+def test_invalid_reservation_status():
+    data_access = Mock()
+    service = ReservationService(data_access)
+    observer = Mock()
+
+    service.attach(observer)
+
+    with pytest.raises(ValueError, match="Invalid reservation status"):
+        service.update_reservation_status(1, "Invalid")
+
+    data_access.update_reservation_status.assert_not_called()
     observer.update.assert_not_called()
