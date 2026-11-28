@@ -47,3 +47,17 @@ class ReservationDataAccess:
                 (status, reservation_id)
             )
             return cursor.rowcount > 0
+
+    def has_active_reservation(self, car_id):
+        """Check whether a car has an active reservation."""
+        with connect(self.db_path) as conn:
+            cursor = conn.execute(
+                """
+                SELECT 1 FROM reservations
+                WHERE car_id = ?
+                AND reservation_status IN ('Pending', 'Confirmed')
+                LIMIT 1
+                """,
+                (car_id,)
+            )
+            return cursor.fetchone() is not None
