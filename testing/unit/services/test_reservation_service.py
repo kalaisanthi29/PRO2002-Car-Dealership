@@ -51,3 +51,54 @@ def test_observer_cannot_be_registered_twice():
     service.notify(reservation)
 
     observer.update.assert_called_once_with(reservation)
+
+def test_status_change_notifies_observer():
+    data_access = Mock()
+
+    data_access.get_reservation_by_id.return_value = {
+        "reservation_id": 1,
+        "car_id": 1,
+        "reservation_status": "Pending"
+    }
+
+    data_access.update_reservation_status.return_value = True
+
+    service = ReservationService(data_access)
+    observer = Mock()
+
+    service.attach(observer)
+
+    result = service.update_reservation_status(1, "Confirmed")
+
+    assert result is True
+
+    data_access.update_reservation_status.assert_called_once_with(
+        1, "Confirmed"
+    )
+
+    observer.update.assert_called_once_with({
+        "reservation_id": 1,
+        "car_id": 1,
+        "reservation_status": "Confirmed"
+    })
+
+def test_failed_status_change_does_not_notify_observer():
+    data_access = Mock()
+
+    data_access.get_reservation_by_id.return_value = {
+        "reservation_id": 1,
+        "car_id": 1,
+        "reservation_status": "Pending"
+    }
+
+    data_access.update_reservation_status.return_value = False
+
+    service = ReservationService(data_access)
+    observer = Mock()
+
+    service.attach(observer)
+
+    result = service.update_reservation_status(1, "Confirmed")
+
+    assert result is False
+    observer.update.assert_not_called()
