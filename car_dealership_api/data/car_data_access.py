@@ -1,4 +1,3 @@
-
 from car_dealership_api.data.db import connect
 from car_dealership_api.models.car import Car
 
@@ -6,9 +5,13 @@ from car_dealership_api.models.car import Car
 class CarDataAccess:
     """Handles database operations for cars."""
 
+    def __init__(self, db_path=None):
+        """Initialize the database connection path."""
+        self.db_path = db_path
+
     def get_all(self):
         """Retrieve all cars from the database as Car objects."""
-        with connect() as conn:
+        with connect(self.db_path) as conn:
             cursor = conn.execute("SELECT * FROM cars")
             rows = cursor.fetchall()
 
@@ -24,7 +27,7 @@ class CarDataAccess:
         Returns:
             True if a car was updated, otherwise False.
         """
-        with connect() as conn:
+        with connect(self.db_path) as conn:
             cursor = conn.execute(
                 """
                 UPDATE cars
