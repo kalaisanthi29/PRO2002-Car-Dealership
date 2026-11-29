@@ -12,3 +12,6 @@ car_dealership_api/auth/firebase_config.json
 
 # VS Code
 .vscode
+car_dealership_api/data/__pycache__
+__pycache__/
+*.pyc
