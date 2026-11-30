@@ -1,5 +1,7 @@
 """Handles data access for users in the database"""
+import sqlite3
 from car_dealership_api.data.db import connect
+from car_dealership_api.types.roles import Roles
 class UserDataAccess:
     """Handles database operations for user data"""
 
@@ -34,4 +36,19 @@ class UserDataAccess:
             return cursor.lastrowid
         finally:
             conn.close()
-            
+
+    def update_user_role(self, firebase_uid:str, role:Roles):
+        """Updating a user role in the dealership db"""
+
+        conn = connect(self._db_path)
+
+        try:
+            with conn:
+                cursor = conn.execute(
+                    "UPDATE users SET role = ? WHERE firebase_uid = ?",
+                    (role.value, firebase_uid)
+                )
+            if cursor.rowcount == 0:
+                raise ValueError("User not found in database")
+        finally:
+            conn.close()
