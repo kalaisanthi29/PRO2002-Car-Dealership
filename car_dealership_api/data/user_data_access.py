@@ -51,3 +51,21 @@ class UserDataAccess:
                 raise ValueError("User not found in database")
         finally:
             conn.close()
+
+    def get_role(self, firebase_uid: str) -> Roles:
+        """Gets the user role from the database"""
+
+        conn = connect(self._db_path)
+
+        try:
+            cursor = conn.execute(
+             "SELECT role FROM users WHERE firebase_uid = ?",
+             (firebase_uid,)
+            )
+            user = cursor.fetchone()
+
+            if user is None:
+                raise ValueError("No user with that firebase uid!")
+            return Roles(user["role"])
+        finally:
+            conn.close()
