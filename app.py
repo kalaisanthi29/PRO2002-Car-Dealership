@@ -8,5 +8,6 @@ initialize_firebase()
 app.register_blueprint(car_bp)
 app.register_blueprint(user_registration_bp)
 
+
 if __name__ == "__main__":
     app.run(debug=True)
