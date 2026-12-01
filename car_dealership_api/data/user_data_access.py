@@ -1,5 +1,4 @@
 """Handles data access for users in the database"""
-import sqlite3
 from car_dealership_api.data.db import connect
 from car_dealership_api.types.roles import Roles
 class UserDataAccess:
