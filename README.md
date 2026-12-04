@@ -1,8 +1,14 @@
-# PRO2002 - Project Assignment 
+# PRO2002 - Project Assignment Car Dealership Backend System
+For our assignment we have chosen to build the API-based backend system for the car dealership. 
+The systems functionality is listed in section 1 Project Overview, alongside the architectural decisions.
 
 ## 1 Project Overview/Description
 
-#### 1.1 Project file structure
+#### 1.1 The systems functionalists
+
+#### 1.2 Architectural decisions
+
+#### 1.3 Project file structure
 ```
 * = Not included in commits or on github.
 PRO2002-Car-Dealership/
