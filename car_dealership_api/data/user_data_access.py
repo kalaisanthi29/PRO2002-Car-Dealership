@@ -8,7 +8,7 @@ class UserDataAccess:
         """initialize data access"""
         self. _db_path = db_path
 
-    # NOTE! We might remove this if the email check from db is not necessary. Discuss in the next meeting
+    # Remove
     def get_user_by_email (self, email:str) -> str | None:
         """Get user email from DB, returns None if not in DB"""
         with connect(self._db_path) as conn:

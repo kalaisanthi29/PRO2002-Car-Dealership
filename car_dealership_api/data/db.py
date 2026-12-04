@@ -15,6 +15,7 @@ def connect(db_path: Optional[str] = None) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     return conn
 
+# Remove
 def row_to_dicts(rows: Iterator[sqlite3.Row]) -> list[dict]:
     """"""
     return [dict(row) for row in rows]

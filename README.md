@@ -2,7 +2,24 @@
 For our assignment we have chosen to build the API-based backend system for the car dealership. 
 The systems functionality is listed in section 1 Project Overview, alongside the architectural decisions.
 
+TODO:
+1. Fix get all cars to by name -Ole
+2. Types for reservation to have four options, change db res status, and add the endpoints for res - Shanti
+3. app.py home screen (not front-end) - Both
+4. Comments and docstrings - Both
+5. Architectural decisions, Environment Configuration and tests - Shanti
+6. Add __init__ -Both
+7. API Usage -Ole
+
+
 ## 1 Project Overview/Description
+Clearly describe:
+
+#### 1. What system you are building
+#### 1. The problem it solves
+#### 1. Core domain concepts
+#### 1. Target users and roles
+#### 1. Scope and limitations
 
 #### 1.1 The systems functionalists
 
@@ -82,18 +99,24 @@ PRO2002-Car-Dealership/
 ```
 
 ## 2 Setup and run instructions
-This section contains information how to set up the project in order for the system to work.
+Explain clearly how to:
 
-### 2.1 Firebase set up
+#### 2.1 Install dependencies
+#### 2.2 Configure the environment
+##### 2.2.1 Firebase set up
 1. First go to firebase console and create a new project
 2. In firebase go to Product categories-> Security-> Authentication
 3. Enable the Firebase Authentication and choose sign-in method Email and password
 4. In Project settings under service accounts, generate a private key for the admin SDK. Save the ServiceAccountKey.json in the folder auth.
 5. In project settings create a new web app. Create a new file called firebase_config.json and place into the folder auth. Copy the value generated form the new web app into the new file
+#### 2.3 Initialize the database
+#### 2.4 Run the application locally
+#### 2.5 Run tests
+#### 2.6 Build and run using Docker
 
-### 2.2 Docker set up
+⚠️ These instructions must work exactly as described. During grading, this is the first thing that will be tested.
 
-### Setup and run instructions database
+### Setup and run instructions database (Old)
 1. Open terminal in VS Code and copy code
 ```
 cd car_dealership_api\data\
@@ -106,10 +129,28 @@ sqlite3 dealership.db < schema.sql
 ```
 sqlite3 dealership.db "SELECT * FROM users"
 ```
-## Environment Configuration
+## 3 Environment Configuration
 
-## API Usage
+Environment Configuration (TODO)
+Explain:
 
-## Limitations
+#### 3. Required API keys
+#### 3. Database setup
+#### 3. Authentication setup
+#### 3. Required environment variables
+#### 3. Any configuration files
+⚠️ Do NOT commit API keys or secrets to the repository. Provide instructions for how others can supply their own credentials.
 
-## Future work
+## 4 API Usage
+
+Provide examples of how to:
+
+#### 4. Call key endpoints
+#### 4. Authenticate requests
+#### 4. Access protected resources
+#### 4. Include example requests and example JSON payloads where relevant.
+#### 4. Use different roles
+
+## 5 Limitations
+
+## 6 Future work
