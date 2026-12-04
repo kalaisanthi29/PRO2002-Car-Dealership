@@ -10,6 +10,7 @@ TODO:
 5. Architectural decisions, Environment Configuration and tests - Shanti
 6. Add __init__ -Both
 7. API Usage -Ole
+8. Possibility: start flask app with creating the db if it does not exists and insert some rows to the car table.
 
 
 ## 1 Project Overview/Description
