@@ -81,6 +81,20 @@ class ReservationService:
             if reservation["reservation_status"] == status:
                 return True
 
+            if reservation["reservation_status"] == "Cancelled" and status in ("Pending", "Confirmed"):
+                car_id = reservation["car_id"]
+
+                car_data_access = CarDataAccess(
+                self.reservation_data_access.db_path
+                )
+
+                if not car_data_access.get_car_status(
+                    car_id, conn=conn
+                ) or self.reservation_data_access.has_active_reservation(
+                    car_id, conn=conn
+                ):
+                    raise ValueError("Car is not available")
+
             updated = self.reservation_data_access.update_reservation_status(
                 reservation_id, status, conn=conn
             )

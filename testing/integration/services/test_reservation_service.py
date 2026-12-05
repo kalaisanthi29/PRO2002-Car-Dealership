@@ -120,3 +120,69 @@ def test_reservation_rolls_back_when_observer_fails(reservation_setup):
 
     assert car_data.get_car_status(car_id) is True
     assert reservation_data.has_active_reservation(car_id) is False
+
+def test_cancelled_reservation_can_be_reactivated(reservation_setup):
+    """Check that a cancelled reservation can be reactivated."""
+
+    service, car_data, reservation_data, user_id, db_path = reservation_setup
+
+    car_id = insert_test_car(db_path, 1)
+
+    reservation = service.create_reservation(
+        user_id, car_id, "2026-12-10"
+    )
+
+    reservation_id = reservation["reservation_id"]
+
+    assert service.update_reservation_status(
+        reservation_id, "Cancelled"
+    ) is True
+
+    assert car_data.get_car_status(car_id) is True
+
+    assert service.update_reservation_status(
+        reservation_id, "Confirmed"
+    ) is True
+
+    saved = reservation_data.get_reservation_by_id(reservation_id)
+
+    assert saved["reservation_status"] == "Confirmed"
+    assert car_data.get_car_status(car_id) is False
+
+
+def test_conflicting_reservation_reactivation_is_rejected(reservation_setup):
+    """Check that a cancelled reservation cannot be reactivated if the car is reserved."""
+
+    service, car_data, reservation_data, user_id, db_path = reservation_setup
+
+    car_id = insert_test_car(db_path, 1)
+
+    reservation = service.create_reservation(
+        user_id, car_id, "2026-12-10"
+    )
+
+    reservation_id = reservation["reservation_id"]
+
+    service.update_reservation_status(
+        reservation_id, "Cancelled"
+    )
+
+    new_reservation = service.create_reservation(
+        user_id, car_id, "2026-12-11"
+    )
+
+    with pytest.raises(ValueError, match="Car is not available"):
+        service.update_reservation_status(
+            reservation_id, "Confirmed"
+        )
+
+    saved = reservation_data.get_reservation_by_id(reservation_id)
+
+    assert saved["reservation_status"] == "Cancelled"
+
+    active = reservation_data.get_reservation_by_id(
+        new_reservation["reservation_id"]
+    )
+
+    assert active["reservation_status"] == "Pending"
+    assert car_data.get_car_status(car_id) is False
