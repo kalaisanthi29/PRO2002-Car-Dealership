@@ -25,6 +25,7 @@ service.attach(
     CarAvailabilityObserver(CarDataAccess(), reservation_data)
 )
 
+
 @reservation_bp.post("")
 @required_auth()
 def create_reservation():
@@ -72,6 +73,38 @@ def create_reservation():
 
     except LookupError as error:
         return jsonify({"Error": str(error)}), 404
+
+    except ValueError as error:
+        return jsonify({"Error": str(error)}), 409
+
+
+@reservation_bp.patch("/<int:reservation_id>")
+@required_auth(role=Roles.ADMIN)
+def update_reservation_status(reservation_id):
+    """Update a reservation status as an administrator."""
+
+    payload = request.get_json(silent=True)
+
+    if not isinstance(payload, dict):
+        return jsonify({"Error": "Invalid request body"}), 400
+
+    status = payload.get("reservation_status")
+
+    if status not in ("Pending", "Confirmed", "Cancelled"):
+        return jsonify({"Error": "Invalid reservation status"}), 400
+
+    try:
+        updated = service.update_reservation_status(
+            reservation_id, status
+        )
+
+        if not updated:
+            return jsonify({"Error": "Reservation not found"}), 404
+
+        return jsonify({
+            "reservation_id": reservation_id,
+            "reservation_status": status
+        }), 200
 
     except ValueError as error:
         return jsonify({"Error": str(error)}), 409
