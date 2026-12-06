@@ -181,16 +181,29 @@ sqlite3 dealership.db < schema.sql
 sqlite3 dealership.db "SELECT * FROM users"
 ```
 ## 3 Environment Configuration
+The application uses SQLite for data storage and Firebase for authentication.
 
-Environment Configuration (TODO)
-Explain:
+#### Firebase configuration
 
-#### 3. Required API keys
-#### 3. Database setup
-#### 3. Authentication setup
-#### 3. Required environment variables
-#### 3. Any configuration files
-⚠️ Do NOT commit API keys or secrets to the repository. Provide instructions for how others can supply their own credentials.
+The following configuration files are stored locally in `car_dealership_api/auth/`:
+
+- `serviceAccountKey.json`
+- `firebase_config.json`
+
+The service account key is used to initialise the Firebase Admin SDK. Developers must provide their own Firebase configuration files.
+
+#### Database configuration
+
+The SQLite database is located at `car_dealership_api/data/dealership.db`. The database structure is defined in `schema.sql`.
+
+#### Environment variables
+
+The current implementation uses local configuration files for Firebase authentication rather than environment variables.
+
+#### Security
+
+Firebase credentials and the local SQLite database are excluded from Git through `.gitignore`. Private credentials must not be committed to the repository or included in Docker images.
+
 
 ## 4 API Usage
 
