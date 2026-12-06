@@ -25,6 +25,40 @@ Clearly describe:
 #### 1.1 The systems functionalists
 
 #### 1.2 Architectural decisions
+##### Layered architecture
+
+We chose a layered architecture to separate the different responsibilities within the application.
+
+- Routes handle HTTP requests, input validation and responses.
+- Services handle the business logic.
+- Data access handles communication with the SQLite database.
+- Models represent the main objects in the system.
+
+This makes the code easier to maintain, test and modify without affecting other parts of the application.
+
+##### Factory pattern
+
+The RegistrationFactory handles validation of registration details and the creation of User objects. It checks the required fields and email format. New users are assigned the customer role by default.
+
+This keeps the registration logic in one place and ensures that user objects are created consistently.
+
+##### Observer pattern
+
+We use the Observer pattern to manage car availability when a reservation is created or its status changes.
+
+The ReservationService acts as the subject, while the CarAvailabilityObserver acts as the observer. When a reservation is created, confirmed or cancelled, the service notifies the observer, which updates car availability accordingly.
+
+This separates reservation logic from car availability logic.
+
+##### Database transactions
+
+Reservation changes and car availability updates are handled within the same database transaction. If an operation fails, the changes are rolled back. This helps prevent inconsistent data and conflicting reservations.
+
+##### Authentication and authorisation
+
+Firebase is used for authentication. Protected endpoints require a valid bearer token. The authentication decorator checks the token and the required user role.
+
+Both customers and administrators can create reservations, but only administrators can update reservation statuses.
 
 #### 1.3 Project file structure
 ```
