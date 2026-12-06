@@ -147,6 +147,22 @@ Explain clearly how to:
 #### 2.3 Initialize the database
 #### 2.4 Run the application locally
 #### 2.5 Run tests
+We use pytest for unit and integration testing.
+
+Unit tests check individual models, services and observer behaviour. Integration tests check how different parts of the application work together, including database operations, authentication and API endpoints.
+
+Temporary SQLite databases are used for database integration tests to avoid changing the main database.
+
+To run the tests, open the terminal in the project root and run:
+
+```bash
+python -m pytest --ignore=testing/integration/auth/test_set_role_in_firebae_and_db.py
+```
+
+The Firebase role integration test is currently excluded because it is intended to use the production database and Firebase.
+
+The remaining 48 tests passed successfully.
+
 #### 2.6 Build and run using Docker
 
 ⚠️ These instructions must work exactly as described. During grading, this is the first thing that will be tested.
