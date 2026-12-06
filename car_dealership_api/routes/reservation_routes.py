@@ -21,6 +21,7 @@ user_data = UserDataAccess()
 
 service = ReservationService(reservation_data)
 
+# Register the observer to update car availability when reservations change.
 service.attach(
     CarAvailabilityObserver(CarDataAccess(), reservation_data)
 )
@@ -29,7 +30,12 @@ service.attach(
 @reservation_bp.post("")
 @required_auth()
 def create_reservation():
-    """Create a reservation for an authenticated user."""
+    """
+    Create a reservation for an authenticated user.
+
+    Validate the request and return the reservation details
+    if the car is available.
+    """
 
     payload = request.get_json(silent=True)
 
@@ -42,6 +48,7 @@ def create_reservation():
     if type(car_id) is not int or car_id <= 0:
         return jsonify({"Error": "Invalid car ID"}), 400
 
+    # Validate the date and ensure it follows the YYYY-MM-DD format.
     try:
         parsed_date = date.fromisoformat(reservation_date)
 
@@ -53,6 +60,7 @@ def create_reservation():
             "Error": "Reservation date must use YYYY-MM-DD"
         }), 400
 
+    # Use the authenticated Firebase UID to identify the database user.
     user_id = user_data.get_user_id_by_firebase_uid(
         g.firebase_uid
     )
@@ -65,6 +73,7 @@ def create_reservation():
             user_id, car_id, reservation_date
         )
 
+        # Convert the date object to a string for the JSON response.
         reservation["reservation_date"] = (
             reservation["reservation_date"].isoformat()
         )
@@ -81,7 +90,12 @@ def create_reservation():
 @reservation_bp.patch("/<int:reservation_id>")
 @required_auth(role=Roles.ADMIN)
 def update_reservation_status(reservation_id):
-    """Update a reservation status as an administrator."""
+    """
+    Update a reservation status as an administrator.
+
+    Validate the requested status and return the updated
+    reservation ID and status if successful.
+    """
 
     payload = request.get_json(silent=True)
 
