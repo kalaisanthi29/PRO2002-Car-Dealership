@@ -198,9 +198,17 @@ http://127.0.0.1:5000/registration
 ```
 Example registration JSON content:
 {
-    "name": "YOUR_NAME",
-    "email": "YOUR_NAME@email.com",
-    "password": "YOUR_PASSWORD"
+    "name": "customer",
+    "email": "customer@email.com",
+    "password": "12345678"
+}
+```
+```
+Example registration JSON content:
+{
+    "name": "admin",
+    "email": "admin@email.com",
+    "password": "12345678"
 }
 ```
 ##### 4.1.2 Car API endpoints
@@ -236,7 +244,8 @@ http://127.0.0.1:5000//reservations
 ```
 Example create reservation JSON content:
 {
-    "TBD": ?,
+    "car_id": 1,
+    "reservation_date": "2026-12-07"
 }
 ```
 
@@ -255,7 +264,7 @@ http://127.0.0.1:5000//reservations/<id?>
 ```
 Example reservation update JSON content:
 {
-    "TBD": ?,
+    "reservation_status": "Pending"
 }
 ``` 
 
