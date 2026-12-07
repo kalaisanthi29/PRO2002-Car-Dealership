@@ -1,5 +1,6 @@
 from flask import Flask
 from car_dealership_api.routes.car_routes import car_bp
+from car_dealership_api.routes.user_routes import user_registration_bp
 from car_dealership_api.routes.user_routs import user_registration_bp
 from car_dealership_api.routes.reservation_routes import reservation_bp
 from car_dealership_api.auth.firebase_token_auth import initialize_firebase

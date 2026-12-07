@@ -2,7 +2,7 @@
 """Integration test for user registration endpoint"""
 from contextlib import closing
 from app import app
-from car_dealership_api.routes.user_routs import service
+from car_dealership_api.routes.user_routes import service
 from car_dealership_api.data.db import connect
 from testing.integration.db_test_helper import db_test as db_test_fixture
 
