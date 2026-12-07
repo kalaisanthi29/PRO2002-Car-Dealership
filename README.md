@@ -1,26 +1,43 @@
 # PRO2002 - Project Assignment Car Dealership Backend System
-For our assignment we have chosen to build the API-based backend system for the car dealership. 
-The systems functionality is listed in section 1 Project Overview, alongside the architectural decisions.
 
-TODO:
-
-1. app.py home screen (not front-end) - Both
-2. Comments and docstrings - Both
-3. Possibility: start flask app with creating the db if it does not exists and insert some rows to the car table.
-
+For our assignment, we have chosen to build an API-based backend system for a car dealership. The system's functionality and architectural decisions are described in the project overview.
 
 ## 1 Project Overview/Description
-Clearly describe:
 
-#### 1. What system you are building
-#### 1. The problem it solves
-#### 1. Core domain concepts
-#### 1. Target users and roles
-#### 1. Scope and limitations
+#### 1. What system we are building
 
-#### 1.1 The systems functionalists
+We are building an API-based backend system for a car dealership using Python, Flask, SQLite and Firebase.
+
+#### 2. The problem it solves
+
+The system helps car dealerships manage their cars, users and reservations. It also prevents multiple users from having active reservations for the same car.
+
+#### 3. Core domain concepts
+
+The main domain concepts are cars, users, reservations, user roles and car availability.
+
+#### 4. Target users and roles
+
+The system has two user roles: customers and administrators. Customers can view cars and create reservations, while administrators can also update reservation statuses.
+
+#### 5. Scope and limitations
+
+The project focuses on backend functionality, authentication, database operations and reservation management. A graphical user interface is outside the scope of this project.
+
+#### 1.1 System functionality
+
+The system provides the following functionality:
+
+- User registration and login through Firebase.
+- Authentication and role-based access control.
+- Viewing cars and individual car details.
+- Creating car reservations.
+- Updating reservation statuses as an administrator.
+- Automatically updating car availability when a reservation is created or its status changes.
+- Preventing conflicting reservations for the same car.
 
 #### 1.2 Architectural decisions
+
 ##### Layered architecture
 
 We chose a layered architecture to separate the different responsibilities within the application.
@@ -57,62 +74,105 @@ Firebase is used for authentication. Protected endpoints require a valid bearer 
 Both customers and administrators can create reservations, but only administrators can update reservation statuses.
 
 #### 1.3 Project file structure
-The project file structure is additional information to display where to put the files that is not included in the project delivery. 
-```
-* = Not included in commits or on github.
+
+`*` = Local configuration and database files not included in Git.
+
+```text
 PRO2002-Car-Dealership/
 ├── .dockerignore
 ├── .gitignore
 ├── app.py
 ├── Dockerfile
-├── pytest.ini
 ├── README.md
+├── app.py
+├── pytest.ini
 ├── requirements.txt
-└── car_dealership_api/
-    ├── auth/
-    │   ├── __init__.py
-    │   ├── firebase_config.json*
-    │   ├── firebase_data_access.py
-    │   ├── firebase_token_auth.py
-    │   ├── ServiceAccountKey.json*
-    │   └── set_system_role.py
-    ├── data/
-    │   ├── __init__.py
-    |   ├── car_data_access.py
-    │   ├── db.py
-    |   ├── dealership.db*
-    │   ├── reservation_data_access.py
-    │   ├── schema.sql
-    │   └── user_data_access.py
-    ├── models/
-    ├── routes/
-    ├── services/
-    ├── types/
-    └── __init__.py
+├── car_dealership_api/
+│   ├── __init__.py
+│   ├── auth/
+│   │   ├── __init__.py
+│   │   ├── firebase_config.json*
+│   │   ├── firebase_data_access.py
+│   │   ├── firebase_token_auth.py
+│   │   ├── serviceAccountKey.json*
+│   │   └── set_system_role.py
+│   ├── data/
+│   │   ├── __init__.py
+│   │   ├── car_data_access.py
+│   │   ├── db.py
+│   │   ├── dealership.db*
+│   │   ├── reservation_data_access.py
+│   │   ├── schema.sql
+│   │   └── user_data_access.py
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── car.py
+│   │   ├── registrationFactory.py
+│   │   ├── reservation.py
+│   │   └── users.py
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── authentication_decorator.py
+│   │   ├── car_routes.py
+│   │   ├── reservation_routes.py
+│   │   └── user_routes.py
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── car_availability_observer.py
+│   │   ├── car_service.py
+│   │   ├── reservation_service.py
+│   │   └── user_registration_service.py
+│   └── types/
+│       ├── __init__.py
+│       └── roles.py
 └── testing/
+    ├── __init__.py
     ├── integration/
     │   ├── __init__.py
+    │   ├── db_test_helper.py
     │   ├── auth/
+    │   │   ├── __init__.py
+    │   │   └── test_set_role_in_firebae_and_db.py
     │   ├── data/
+    │   │   ├── __init__.py
+    │   │   ├── test_car_data_access.py
+    │   │   └── test_user_data_access.py
     │   ├── routes/
-    │   └── db_test_helper.py
-    ├── unit/
-    │   ├── __init__.py
-    │   ├── models/
-    │   └─ services/
-    └────────────────────────    
+    │   │   ├── __init__.py
+    │   │   ├── test_authentication_decorator.py
+    │   │   ├── test_registration_endpoint.py
+    │   │   └── test_reservation_endpoint.py
+    │   └── services/
+    │       ├── __init__.py
+    │       └── test_reservation_service.py
+    └── unit/
+        ├── __init__.py
+        ├── models/
+        │   ├── __init__.py
+        │   ├── test_reservation.py
+        │   └── test_users_model.py
+        └── services/
+            ├── __init__.py
+            ├── test_car_availability_observer.py
+            ├── test_car_service.py
+            └── test_reservation_service.py
 ```
 
 ## 2 Setup and run instructions
-Explain clearly how to:
 
 #### 2.1 Install dependencies
-```
-pip install -r requirements.txt
+
+Open the terminal in the project root and install the required dependencies by running:
+
+```cmd
+python -m pip install -r requirements.txt
 ```
 
 #### 2.2 Configure the environment
 
+Before running the application, Firebase must be configured for authentication. Follow the steps below to set up Firebase and add the required configuration files to the project.
+
+##### 2.2.1 Firebase setup
 
 ##### 2.2.1 Firebase set up
 1. Visit https://firebase.google.com/
@@ -125,8 +185,47 @@ pip install -r requirements.txt
 8. In project settings create a new web app. Create a new file called firebase_config.json and place into the folder auth. Copy the value generated form the new web app into the new file.
 
 #### 2.3 Initialize the database
+
+Make sure SQLite is installed before running the following commands.
+
+Open CMD in the project root and navigate to the data folder:
+
+```cmd
+cd car_dealership_api\data\
+```
+
+Create the database using the schema file:
+
+```cmd
+sqlite3 dealership.db < schema.sql
+```
+
+This creates the SQLite database with the required tables and example cars.
+
+Return to the project root:
+
+```cmd
+cd ..\..
+```
+
 #### 2.4 Run the application locally
+
+Make sure the dependencies are installed, Firebase is configured and the database is initialized.
+
+From the project root, run:
+
+```cmd
+python app.py
+```
+
+The application will be available at:
+
+http://localhost:5000
+
+The API endpoints can be tested using an API client such as Thunder Client or Postman.
+
 #### 2.5 Run tests
+
 We use pytest for unit and integration testing.
 
 Unit tests check individual models, services and observer behaviour. Integration tests check how different parts of the application work together, including database operations, authentication and API endpoints.
@@ -139,12 +238,13 @@ To run the tests, open the terminal in the project root and run:
 python -m pytest --ignore=testing/integration/auth/test_set_role_in_firebae_and_db.py
 ```
 
-The Firebase role integration test is currently excluded because it is intended to use the production database and Firebase.
+The Firebase role integration test is currently excluded because it is intended to use the production database and Firebase and has not been fully implemented.
 
-The remaining 48 tests passed successfully.
+In the previous test run, the remaining 48 tests passed successfully.
 
 #### 2.6 Build and run using Docker
-1. Prerequisites: You must have Docker desktop installed and running.
+
+1. Prerequisites: Docker Desktop must be installed and running. Complete the Firebase and database setup in sections 2.2 and 2.3 first.
 2. Open the terminal (CMD) and make sure you are in the root folder of the project.
 3. In the terminal, copy and paste the command below in the terminal to build the docker image.
 ```
@@ -162,6 +262,7 @@ http://localhost:5000/
 ```
 
 ## 3 Environment Configuration
+
 The application uses SQLite for data storage and Firebase for authentication.
 
 #### Firebase configuration
@@ -183,8 +284,9 @@ The current implementation uses local configuration files for Firebase authentic
 
 #### Security
 
-Firebase credentials and the local SQLite database are excluded from Git through `.gitignore`. Private credentials must not be committed to the repository or included in Docker images.
+Firebase credentials and the local SQLite database are excluded from Git through `.gitignore` and from Docker builds through `.dockerignore`.
 
+Private credentials must not be committed to the repository or included in Docker images.
 
 ## 4 API Usage
 
@@ -192,14 +294,14 @@ Firebase credentials and the local SQLite database are excluded from Git through
 This section provides information on how to call all endpoints in the car dealership system.
 
 ##### 4.1.1 Registration API endpoint
-1. Prerequisites: The application must be running locally or from the Docker container. You must use Thunder Client extension or the browser. Firebase must be set up with the necessary files and configurations
+1. Prerequisites: The application must be running locally or from the Docker container. Use Thunder Client or another API client. Firebase must be set up with the necessary files and configurations
 2. Open Thunder Client in VS Code.
 3. In Thunder Client select New Request and choose POST.
 4. Enter the URL path provided below.
 5. Go to body and select JSON.
-6. Enter name, email, and password in the JSON content. Example are provided in below.
+6. Enter name, email, and password in the JSON content. Examples are provided below.
 7. Click send in Thunder Client.
- 
+
 ```
 URL path for registration:
 http://127.0.0.1:5000/registration
@@ -222,7 +324,7 @@ Example registration JSON content:
 ```
 
 ##### 4.1.2 Car API endpoints
-1. Prerequisites: The application must be running locally or from the Docker container. You must use Thunder Client extension or the browser.
+1. Prerequisites: The application must be running locally or from the Docker container. Use Thunder Client or another API client.
 2. In Thunder Client select New Request and choose GET.
 3. Paste the URLs provided below in the URL field in Thunder Client.
 4. In Thunder Client -> Auth -> Bearer, insert the id token provided at login. 
@@ -237,7 +339,7 @@ http://127.0.0.1:5000/cars
 ```
 ```
 Link to a car by its id:
-http://127.0.0.1:5000/cars/<id?>
+http://127.0.0.1:5000/cars/<id>
 ```
 
 ##### 4.1.3 Reservation API endpoint
@@ -252,7 +354,7 @@ http://127.0.0.1:5000/cars/<id?>
 
 ```
 Create reservation:
-http://127.0.0.1:5000//reservations
+http://127.0.0.1:5000/reservations
 ```
 ```
 Example create reservation JSON content:
@@ -273,17 +375,17 @@ Example create reservation JSON content:
 
 ```
 Update reservation status (ADMIN ONLY):
-http://127.0.0.1:5000//reservations/<id?>
+http://127.0.0.1:5000/reservations/<id>
 ```
 ```
 Example reservation update JSON content:
 {
     "reservation_status": "Confirmed"
 }
-``` 
+```
 
 #### 4.2 Access protected resources and authenticate requests
-Prerequisites: The application must be running locally or from the Docker container. You must use Thunder Client extension or the browser. Firebase must be set up with the necessary project settings, files and configurations. Read section ?
+Prerequisites: The application must be running locally or from the Docker container. Use Thunder Client or another API client. Firebase must be set up with the necessary project settings, files and configurations. Read section 4.2.
 
 ##### First step: Get JWT token
 1. Open Thunder Client in VS Code.
@@ -292,12 +394,13 @@ Prerequisites: The application must be running locally or from the Docker contai
 4. Go to body and select JSON.
 5. Enter email and password in the JSON content. Example are provided below.
 6. Click send in Thunder Client.
-7. Look for IdToken in the response given by Thunder Client.
+7. Look for `idToken` in the response given by Thunder Client.
 8. Copy the id token and go to step two.
 ```
 Firebase login URL path for Thunder client:
-https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=YOUR_API_KEI
+https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=YOUR_API_KEY
 ```
+Replace `YOUR_API_KEY` with the API key from your Firebase web app configuration.
 ```
 Example login JSON content:
 {
@@ -317,18 +420,32 @@ Example login JSON content:
 There are two main role in the car dealership system, those are admin and customer. 
 
 ##### How to use the customer role:
-The customer role is automatically assigned upon registration and is the default role for in system. The role do not have any custom claims in Firebase authentication. The role can be used for most of the endpoints except giving itself admin role through an endpoint or update an reservation in the system. 
+The customer role is automatically assigned upon registration and is the default role in the system. The role does not have any custom claims in Firebase authentication. The role can be used for most of the endpoints except giving itself admin role through an endpoint or update a reservation in the system.
 
 ##### How to use the admin role:
-The admin role and be used for all endpoints and can be given to a user in the system through a manual script. To get the admin role you have to acquire the User UID from the Firebase console for the user you want to give admin rights. Follow the steps below:<br>
+The admin role can be used for all endpoints and can be given to a user in the system through a manual script. To get the admin role you have to acquire the User UID from the Firebase console for the user you want to give admin rights. Follow the steps below:<br>
 
 1. Go to https://console.firebase.google.com and select your project.
 2. Find authentication and copy the User UID for the user you want to assign admin.
-3. Go back to VS Code and run the script `set_system_role.py` found in the auth folder.
+3. From the project root, run `python -m car_dealership_api.auth.set_system_role`.
 4. The script will prompt to enter the User UID from Firebase console.
 5. If the User UID exists, both Firebase and the database will update the user to admin.
 6. To use the role, read the steps in section: 4.2 Access protected resources and authenticate requests.
 
 ## 5 Limitations
 
+- The system does not include a graphical user interface.
+- Firebase requires an internet connection for authentication.
+- SQLite is suitable for the current project but may not be ideal for a larger system with many simultaneous users.
+- Cars are added directly to the database rather than through an API endpoint.
+- The Firebase role integration test has not been fully implemented.
+
 ## 6 Future work
+
+The system could be further developed by:
+
+- Adding a frontend for customers and administrators.
+- Adding endpoints for administrators to add, update and remove cars.
+- Allowing customers to view and manage their own reservations.
+- Using PostgreSQL if the system needs to support more users.
+- Expanding the integration tests for Firebase authentication.
