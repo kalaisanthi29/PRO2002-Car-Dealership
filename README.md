@@ -81,6 +81,7 @@ Both customers and administrators can create reservations, but only administrato
 PRO2002-Car-Dealership/
 ├── .dockerignore
 ├── .gitignore
+├── app.py
 ├── Dockerfile
 ├── README.md
 ├── app.py
@@ -173,11 +174,15 @@ Before running the application, Firebase must be configured for authentication. 
 
 ##### 2.2.1 Firebase setup
 
-1. Go to https://console.firebase.google.com/ and create a new project.
-2. In Firebase, go to Product categories, Security and Authentication.
-3. Enable Firebase Authentication and choose Email and password as the sign-in method.
-4. In Project settings, under Service accounts, generate a private key for the Admin SDK. Save the file as `serviceAccountKey.json` in the `car_dealership_api/auth/` folder.
-5. In Project settings, create a new web app. Create a file called `firebase_config.json` in the `car_dealership_api/auth/` folder and add the configuration values generated for the web app in JSON format.
+##### 2.2.1 Firebase set up
+1. Visit https://firebase.google.com/
+2. Make an account or sign in with an existing account. 
+3. Visit https://console.firebase.google.com/ or go to Firebase console and create a new Firebase project. For example: car-dealership-api
+4. In firebase go to Product categories-> Security-> Authentication
+5. Enable the Firebase Authentication and choose sign-in method Email and password
+6. in Firebase console -> Authentication, go to settings -> Password policy and set Password length requirements to 8.
+7. In Project settings under service accounts, generate a private key for the admin SDK. Save the ServiceAccountKey.json in the folder auth.
+8. In project settings create a new web app. Create a new file called firebase_config.json and place into the folder auth. Copy the value generated form the new web app into the new file.
 
 #### 2.3 Initialize the database
 
@@ -250,7 +255,7 @@ docker build -t car-dealership-api .
 docker run --rm -p 5000:5000 -v "%cd%/car_dealership_api/auth/serviceAccountKey.json:/car_dealership_api/auth/serviceAccountKey.json:ro" -v "%cd%/car_dealership_api/auth/firebase_config.json:/car_dealership_api/auth/firebase_config.json:ro" -v "%cd%/car_dealership_api/data/dealership.db:/car_dealership_api/data/dealership.db" car-dealership-api
 ```
 
-5. If a running instance of a Docker image is run successfully, the application will be available to visit with the link below or used in Thunder client.
+5. If a running instance of a Docker image has started successfully, the application will be available to visit with the link below or used in Thunder client. 
 ```
 Example:
 http://localhost:5000/
@@ -321,10 +326,12 @@ Example registration JSON content:
 ##### 4.1.2 Car API endpoints
 1. Prerequisites: The application must be running locally or from the Docker container. Use Thunder Client or another API client.
 2. In Thunder Client select New Request and choose GET.
-3. Paste the URLs provided below in the URL field in Thunder Client and click send.
-4. For protected car endpoints, include the bearer token as described in section 4.2.
-5. To view a specific car in the system choose the car by its id.
-6. Replace the <id> in the URL path below with an available id from the car you want to view
+3. Paste the URLs provided below in the URL field in Thunder Client.
+4. In Thunder Client -> Auth -> Bearer, insert the id token provided at login. 
+5. Click send in Thunder Client.
+6. In the browser copy and paste URL paths below and press enter.
+7. To view a specific car in the system choose the car by its id.
+8. Replace the <id?> in the URL path below with an available id from the car you want to view
 
 ```
 Link to all cars:
@@ -341,8 +348,9 @@ http://127.0.0.1:5000/cars/<id>
 3. Choose POST to create a new reservation.
 4. In Thunder Client enter the URL path for Create reservation.
 5. Go to body and select JSON.
-6. Enter the JSON content shown below and include a bearer token as described in section 4.2.
-7. Click send in Thunder Client.
+6. Enter example content in the JSON content. Example are provided below.
+7. In Thunder Client -> Auth -> Bearer, insert the id token provided at login
+8. Click send in Thunder Client.
 
 ```
 Create reservation:
@@ -352,17 +360,18 @@ http://127.0.0.1:5000/reservations
 Example create reservation JSON content:
 {
     "car_id": 1,
-    "reservation_date": "2026-12-07"
+    "reservation_date": "YYYY-MM-DD"
 }
 ```
 
-##### 4.1.4 Update a reservation
-1. Prerequisite: Must be logged in as admin. Read section 2.2.
+##### Update a reservation:
+1. Prerequisite: Must be logged in as admin. Read section 4.2.
 2. To update a reservation use Thunder Client and make a New Request.
 3. Choose PATCH to update a reservation.
 4. In Thunder Client enter the URL path for Update reservation status.
-5. Enter the JSON content shown below and include an admin bearer token.
-6. Click send in Thunder Client.
+5. Enter the example in the JSON content. Example are provided below.
+6. In Auth -> Bearer, insert the id token provided at login (Admin only).
+7. Click send in Thunder Client.
 
 ```
 Update reservation status (ADMIN ONLY):
@@ -395,8 +404,8 @@ Replace `YOUR_API_KEY` with the API key from your Firebase web app configuration
 ```
 Example login JSON content:
 {
-    "email": "YOUR_NAME@email.com",
-    "password": "YOUR_PASSWORD",
+    "email": "customer@email.com",
+    "password": "12345678",
     "returnSecureToken": true
 }
 ```
@@ -404,11 +413,11 @@ Example login JSON content:
 1. Open Thunder Client in VS Code.
 2. In Thunder Client make a New Request for the restricted resource.
 3. To access the resource go to Auth in Thunder Client.
-4. Enter the id token you copied from step one into Bearer.
+4. Enter the id token you copied from step one into Auth -> Bearer.
 5. Click send in Thunder Client.
 
 #### 4.3 Use different roles
-There are two roles in the car dealership system: admin and customer.
+There are two main role in the car dealership system, those are admin and customer. 
 
 ##### How to use the customer role:
 The customer role is automatically assigned upon registration and is the default role in the system. The role does not have any custom claims in Firebase authentication. The role can be used for most of the endpoints except giving itself admin role through an endpoint or update a reservation in the system.
@@ -421,7 +430,7 @@ The admin role can be used for all endpoints and can be given to a user in the s
 3. From the project root, run `python -m car_dealership_api.auth.set_system_role`.
 4. The script will prompt to enter the User UID from Firebase console.
 5. If the User UID exists, both Firebase and the database will update the user to admin.
-6. Sign in again to obtain a new ID token using section 4.2.
+6. To use the role, read the steps in section: 4.2 Access protected resources and authenticate requests.
 
 ## 5 Limitations
 
