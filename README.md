@@ -163,7 +163,7 @@ URL path for registration:
 http://127.0.0.1:5000/registration
 ```
 ```
-Example JSON content:
+Example registration JSON content:
 {
     "name": "YOUR_NAME",
     "email": "YOUR_NAME@email.com",
@@ -201,14 +201,14 @@ Create reservation:
 http://127.0.0.1:5000//reservations
 ```
 ```
-Example JSON content:
+Example create reservation JSON content:
 {
     "TBD": ?,
 }
 ```
 
 ##### Update a reservation:
-1. Prerequisites: Must be logged in as admin. Read section ?
+1. Prerequisite: Must be logged in as admin. Read section ?
 2. To update a reservation use Thunder Client and make a New Request.
 3. Choose PATCH to update a reservation.
 4. In Thunder Client enter the URL path for Update reservation status.
@@ -220,19 +220,45 @@ Update reservation status (ADMIN ONLY):
 http://127.0.0.1:5000//reservations/<id?>
 ```
 ```
-Example JSON content:
+Example reservation update JSON content:
 {
     "TBD": ?,
 }
 ```
 
 #### 4.2 Authenticate requests
+
 #### 4.3 Access protected resources
-1.First sign into firebase with the link below
+Prerequisites: The application must be running locally or from the Docker container. You must use Thunder Client extension or the browser. Firebase must be set up with the necessary project settings, files and configurations. Read section ?
+
+##### First step: Get JWT token
+1. Open Thunder Client in VS Code.
+2. In Thunder Client select New Request and choose POST.
+3. Enter the URL path provided below.
+4. Go to body and select JSON.
+5. Enter email and password in the JSON content. Example are provided below.
+6. Click send in Thunder Client.
+7. Look for IdToken in the response given by Thunder Client.
+8. Copy the id token and go to step two.
 ```
-Firebase login in Thunder client:
+Firebase login URL path for Thunder client:
 https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=YOUR_API_KEI
 ```
+```
+Example login JSON content:
+{
+    "email": "YOUR_NAME@email.com",
+    "password": "YOUR_PASSWORD",
+    "returnSecureToken": true
+}
+```
+##### Second step: Access resources
+1. Open Thunder Client in VS Code.
+2. In Thunder Client make a New Request for the restricted resource.
+3. To access the resource go to Auth in Thunder Client.
+4. Enter the id token you copied from step one into Bearer.
+5. Click send in Thunder Client.
+
 
 #### 4.4 Use different roles
 
