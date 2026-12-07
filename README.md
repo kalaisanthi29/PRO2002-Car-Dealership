@@ -25,6 +25,40 @@ Clearly describe:
 #### 1.1 The systems functionalists
 
 #### 1.2 Architectural decisions
+##### Layered architecture
+
+We chose a layered architecture to separate the different responsibilities within the application.
+
+- Routes handle HTTP requests, input validation and responses.
+- Services handle the business logic.
+- Data access handles communication with the SQLite database.
+- Models represent the main objects in the system.
+
+This makes the code easier to maintain, test and modify without affecting other parts of the application.
+
+##### Factory pattern
+
+The RegistrationFactory handles validation of registration details and the creation of User objects. It checks the required fields and email format. New users are assigned the customer role by default.
+
+This keeps the registration logic in one place and ensures that user objects are created consistently.
+
+##### Observer pattern
+
+We use the Observer pattern to manage car availability when a reservation is created or its status changes.
+
+The ReservationService acts as the subject, while the CarAvailabilityObserver acts as the observer. When a reservation is created, confirmed or cancelled, the service notifies the observer, which updates car availability accordingly.
+
+This separates reservation logic from car availability logic.
+
+##### Database transactions
+
+Reservation changes and car availability updates are handled within the same database transaction. If an operation fails, the changes are rolled back. This helps prevent inconsistent data and conflicting reservations.
+
+##### Authentication and authorisation
+
+Firebase is used for authentication. Protected endpoints require a valid bearer token. The authentication decorator checks the token and the required user role.
+
+Both customers and administrators can create reservations, but only administrators can update reservation statuses.
 
 #### 1.3 Project file structure
 ```
@@ -113,6 +147,22 @@ Explain clearly how to:
 #### 2.3 Initialize the database
 #### 2.4 Run the application locally
 #### 2.5 Run tests
+We use pytest for unit and integration testing.
+
+Unit tests check individual models, services and observer behaviour. Integration tests check how different parts of the application work together, including database operations, authentication and API endpoints.
+
+Temporary SQLite databases are used for database integration tests to avoid changing the main database.
+
+To run the tests, open the terminal in the project root and run:
+
+```bash
+python -m pytest --ignore=testing/integration/auth/test_set_role_in_firebae_and_db.py
+```
+
+The Firebase role integration test is currently excluded because it is intended to use the production database and Firebase.
+
+The remaining 48 tests passed successfully.
+
 #### 2.6 Build and run using Docker
 
 ⚠️ These instructions must work exactly as described. During grading, this is the first thing that will be tested.
@@ -131,16 +181,29 @@ sqlite3 dealership.db < schema.sql
 sqlite3 dealership.db "SELECT * FROM users"
 ```
 ## 3 Environment Configuration
+The application uses SQLite for data storage and Firebase for authentication.
 
-Environment Configuration (TODO)
-Explain:
+#### Firebase configuration
 
-#### 3. Required API keys
-#### 3. Database setup
-#### 3. Authentication setup
-#### 3. Required environment variables
-#### 3. Any configuration files
-⚠️ Do NOT commit API keys or secrets to the repository. Provide instructions for how others can supply their own credentials.
+The following configuration files are stored locally in `car_dealership_api/auth/`:
+
+- `serviceAccountKey.json`
+- `firebase_config.json`
+
+The service account key is used to initialise the Firebase Admin SDK. Developers must provide their own Firebase configuration files.
+
+#### Database configuration
+
+The SQLite database is located at `car_dealership_api/data/dealership.db`. The database structure is defined in `schema.sql`.
+
+#### Environment variables
+
+The current implementation uses local configuration files for Firebase authentication rather than environment variables.
+
+#### Security
+
+Firebase credentials and the local SQLite database are excluded from Git through `.gitignore`. Private credentials must not be committed to the repository or included in Docker images.
+
 
 ## 4 API Usage
 

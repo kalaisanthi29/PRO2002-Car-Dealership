@@ -1,9 +1,11 @@
 """SQLite3 Database connection"""
+from datetime import date
 import sqlite3
 from pathlib import Path
 from typing import Iterator, Optional
 from contextlib import contextmanager, closing
 
+sqlite3.register_converter("DATE", lambda value: date.fromisoformat(value.decode("utf-8")))
 #
 DB_FILE = Path(__file__).resolve().parent / "dealership.db"
 

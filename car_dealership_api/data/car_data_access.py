@@ -17,6 +17,21 @@ class CarDataAccess:
             rows = cursor.fetchall()
 
         return [Car(**dict(row)) for row in rows]
+    def get_car_status(self, car_id, conn=None):
+        """Retrieve a car's availability status."""
+
+        if conn is None:
+            with closing(connect(self.db_path)) as connection:
+                return self.get_car_status(car_id, connection)
+
+        cursor = conn.execute(
+            "SELECT car_status FROM cars WHERE car_id = ?",
+            (car_id,)
+        )
+
+        row = cursor.fetchone()
+
+        return bool(row["car_status"]) if row else None
 
     def update_car_status(self, car_id, status, conn=None):
         """Update a car's availability status."""

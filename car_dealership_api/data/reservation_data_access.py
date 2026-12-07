@@ -1,3 +1,5 @@
+"""Manage database operations for reservations."""
+
 from contextlib import closing
 from .db import connect
 
@@ -6,11 +8,13 @@ class ReservationDataAccess:
     """Handles database operations for reservations."""
 
     def __init__(self, db_path=None):
-        """Initialize the database connection path."""
+        """Initialise the database path for reservation operations."""
         self.db_path = db_path
 
     def create_reservation(self, user_id, car_id, reservation_date, conn=None):
         """Create a new reservation and return its ID."""
+
+        # Open a connection if one has not already been provided.
         if conn is None:
             with closing(connect(self.db_path)) as connection, connection:
                 return self.create_reservation(
@@ -29,7 +33,7 @@ class ReservationDataAccess:
         return cursor.lastrowid
 
     def get_reservation_by_id(self, reservation_id, conn=None):
-        """Retrieve a reservation by ID, or None if not found."""
+        """Retrieve a reservation by ID, or return None if not found."""
         if conn is None:
             with closing(connect(self.db_path)) as connection, connection:
                 return self.get_reservation_by_id(
@@ -48,7 +52,7 @@ class ReservationDataAccess:
         return dict(row) if row else None
 
     def update_reservation_status(self, reservation_id, status, conn=None):
-        """Update a reservation's status and return whether it was found."""
+        """Update a reservation status and return whether a row was updated."""
         if conn is None:
             with closing(connect(self.db_path)) as connection, connection:
                 return self.update_reservation_status(
@@ -67,7 +71,12 @@ class ReservationDataAccess:
         return cursor.rowcount > 0
 
     def has_active_reservation(self, car_id, conn=None):
-        """Check whether a car has an active reservation."""
+        """
+        Check whether a car has an active reservation.
+
+        Pending and confirmed reservations are considered active.
+        Cancelled reservations are not included.
+        """
         if conn is None:
             with closing(connect(self.db_path)) as connection, connection:
                 return self.has_active_reservation(
