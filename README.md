@@ -105,57 +105,22 @@ PRO2002-Car-Dealership/
 │   │   ├── schema.sql
 │   │   └── user_data_access.py
 │   ├── models/
-│   │   ├── __init__.py
-│   │   ├── car.py
-│   │   ├── registrationFactory.py
-│   │   ├── reservation.py
-│   │   └── users.py
 │   ├── routes/
-│   │   ├── __init__.py
-│   │   ├── authentication_decorator.py
-│   │   ├── car_routes.py
-│   │   ├── reservation_routes.py
-│   │   └── user_routes.py
 │   ├── services/
-│   │   ├── __init__.py
-│   │   ├── car_availability_observer.py
-│   │   ├── car_service.py
-│   │   ├── reservation_service.py
-│   │   └── user_registration_service.py
 │   └── types/
-│       ├── __init__.py
-│       └── roles.py
 └── testing/
     ├── __init__.py
     ├── integration/
     │   ├── __init__.py
     │   ├── db_test_helper.py
     │   ├── auth/
-    │   │   ├── __init__.py
-    │   │   └── test_set_role_in_firebae_and_db.py
     │   ├── data/
-    │   │   ├── __init__.py
-    │   │   ├── test_car_data_access.py
-    │   │   └── test_user_data_access.py
     │   ├── routes/
-    │   │   ├── __init__.py
-    │   │   ├── test_authentication_decorator.py
-    │   │   ├── test_registration_endpoint.py
-    │   │   └── test_reservation_endpoint.py
     │   └── services/
-    │       ├── __init__.py
-    │       └── test_reservation_service.py
     └── unit/
         ├── __init__.py
         ├── models/
-        │   ├── __init__.py
-        │   ├── test_reservation.py
-        │   └── test_users_model.py
         └── services/
-            ├── __init__.py
-            ├── test_car_availability_observer.py
-            ├── test_car_service.py
-            └── test_reservation_service.py
 ```
 
 ## 2 Setup and run instructions
@@ -304,7 +269,7 @@ This section provides information on how to call all endpoints in the car dealer
 
 ```
 URL path for registration:
-http://127.0.0.1:5000/registration
+http://localhost:5000/registration
 ```
 ```
 Example registration JSON content:
@@ -335,11 +300,11 @@ Example registration JSON content:
 
 ```
 Link to all cars:
-http://127.0.0.1:5000/cars
+http://localhost:5000/cars
 ```
 ```
 Link to a car by its id:
-http://127.0.0.1:5000/cars/<id>
+http://localhost:5000/cars/<id>
 ```
 
 ##### 4.1.3 Reservation API endpoint
@@ -354,7 +319,7 @@ http://127.0.0.1:5000/cars/<id>
 
 ```
 Create reservation:
-http://127.0.0.1:5000/reservations
+http://localhost:5000/reservations
 ```
 ```
 Example create reservation JSON content:
@@ -375,7 +340,7 @@ Example create reservation JSON content:
 
 ```
 Update reservation status (ADMIN ONLY):
-http://127.0.0.1:5000/reservations/<id>
+http://localhost:5000/reservations/<id>
 ```
 ```
 Example reservation update JSON content:
