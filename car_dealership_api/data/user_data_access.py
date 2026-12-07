@@ -56,3 +56,19 @@ class UserDataAccess:
             return Roles(user["role"])
         finally:
             conn.close()
+
+    def get_user_id_by_firebase_uid(self, firebase_uid: str) -> int | None:
+        """Retrieve the database user ID using the Firebase UID."""
+
+        conn = connect(self._db_path)
+
+        try:
+            cursor = conn.execute(
+                "SELECT user_id FROM users WHERE firebase_uid = ?",
+                (firebase_uid,)
+            )
+            user = cursor.fetchone()
+
+            return user["user_id"] if user else None
+        finally:
+            conn.close()
