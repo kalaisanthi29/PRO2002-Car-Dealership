@@ -6,20 +6,7 @@ class UserDataAccess:
 
     def __init__(self, db_path: str |None = None):
         """initialize data access"""
-        self. _db_path = db_path
-
-    # Remove
-    def get_user_by_email (self, email:str) -> str | None:
-        """Get user email from DB, returns None if not in DB"""
-        with connect(self._db_path) as conn:
-            cursor = conn.execute(
-                "SELECT email FROM users WHERE email = ?",
-                (email,)
-            )
-            #Using fetchone to return one row
-            row = cursor.fetchone()
-        return row ["email"] if row else None
-
+        self._db_path = db_path
 
     def create_user(self, firebase_uid:str, name:str, email:str) -> int | None:
         """Inserting a new user to the User table in dealership db"""
