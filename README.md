@@ -259,8 +259,21 @@ Example login JSON content:
 4. Enter the id token you copied from step one into Bearer.
 5. Click send in Thunder Client.
 
-
 #### 4.4 Use different roles
+There are two main role in the car dealership system, which are admin and customer. 
+
+##### How to use the customer role:
+The customer role is automatically assigned upon registration and is the default role for in system. The role do not have any custom claims in Firebase authentication. The role can be used for most of the endpoints except giving itself admin role through an endpoint or update an reservation in the system. 
+
+##### How to use the admin role:
+The admin role and be used for all endpoints and can be given to a user in the system through a manual script. To get the admin role you have to acquire the User UID from the Firebase console for the user you want to give admin rights. Follow the steps below:<br>
+
+1. Go to https://console.firebase.google.com and select your project.
+2. Find authentication and copy the User UID for the user you want to assign admin.
+3. Go back to VS Code and run the script `set_system_role.py` found in the auth folder.
+4. The script will prompt to enter the User UID from Firebase console.
+5. If the User UID exists, both Firebase and the database will update the user to admin.
+6. To use the role, read the steps in section: 4.3 Access protected resources.
 
 ## 5 Limitations
 
