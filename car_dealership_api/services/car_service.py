@@ -11,8 +11,8 @@ class CarService:
 
     def get_all_cars(self):
         """Return all cars that are in the dealership"""
-        return cars.get_all_cars()
+        return self.car_data_access.get_all_cars()
 
     def get_car_by_id(self, car_id):
         """Return a car by its car_id"""
-        return cars.get_car_by_id(car_id)
+        return self.car_data_access.get_car_by_id(car_id)

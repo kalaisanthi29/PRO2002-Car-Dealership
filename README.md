@@ -106,7 +106,13 @@ PRO2002-Car-Dealership/
 Explain clearly how to:
 
 #### 2.1 Install dependencies
+```
+pip install -r requirements.txt
+```
+
 #### 2.2 Configure the environment
+
+
 ##### 2.2.1 Firebase set up
 1. Visit https://firebase.google.com/
 2. Make an account or sign in with an existing account. 
@@ -142,11 +148,12 @@ The remaining 48 tests passed successfully.
 ```
 docker build -t car-dealership-api .
 ```
-1. To run the docker image enter the command below:
+4. To run the docker image enter the command below:
 ```
-docker run -p 5000:5000 --name car-dealership-api car-dealership-api
+docker run --rm -p 5000:5000 -v "%cd%/car_dealership_api/auth/serviceAccountKey.json:/car_dealership_api/auth/serviceAccountKey.json:ro" -v "%cd%/car_dealership_api/auth/firebase_config.json:/car_dealership_api/auth/firebase_config.json:ro" -v "%cd%/car_dealership_api/data/dealership.db:/car_dealership_api/data/dealership.db" car-dealership-api
 ```
-1. If a running instance of a Docker image is run successfully, the application will be available to visit with the link below or used in Thunder client. 
+
+5. If a running instance of a Docker image is run successfully, the application will be available to visit with the link below or used in Thunder client. 
 ```
 Example:
 http://localhost:5000/
@@ -211,6 +218,7 @@ Example registration JSON content:
     "password": "12345678"
 }
 ```
+
 ##### 4.1.2 Car API endpoints
 1. Prerequisites: The application must be running locally or from the Docker container. You must use Thunder Client extension or the browser.
 2. In Thunder Client select New Request and choose GET.
@@ -264,7 +272,7 @@ http://127.0.0.1:5000//reservations/<id?>
 ```
 Example reservation update JSON content:
 {
-    "reservation_status": "Pending"
+    "reservation_status": "Confirmed"
 }
 ``` 
 

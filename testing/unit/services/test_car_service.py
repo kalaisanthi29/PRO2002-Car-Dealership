@@ -10,10 +10,10 @@ def test_get_all_cars():
     with patch(
         "car_dealership_api.services.car_service.CarDataAccess"
     ) as mock_data_access:
-        mock_data_access.return_value.get_all.return_value = fake_cars
+        mock_data_access.return_value.get_all_cars.return_value = fake_cars
 
-        service = CarService()
-        result = service.get_all()
+        service = CarService(mock_data_access.return_value)
+        result = service.get_all_cars()
 
         assert result == fake_cars
-        mock_data_access.return_value.get_all.assert_called_once_with()
+        mock_data_access.return_value.get_all_cars.assert_called_once_with()
