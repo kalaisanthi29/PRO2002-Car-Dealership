@@ -146,11 +146,95 @@ Explain:
 
 Provide examples of how to:
 
-#### 4. Call key endpoints
-#### 4. Authenticate requests
-#### 4. Access protected resources
-#### 4. Include example requests and example JSON payloads where relevant.
-#### 4. Use different roles
+#### 4.1 Call key endpoints with example requests
+This section provides information on how to call all endpoints in the car dealership system.
+
+##### 4.1.1 Registration API endpoint
+1. Prerequisites: The application must be running locally or from the Docker container. You must use Thunder Client extension or the browser. Firebase must be set up with the necessary files and configurations
+2. Open Thunder Client in VS Code.
+3. In Thunder Client select New Request and choose POST.
+4. Enter the URL path provided below.
+5. Go to body and select JSON.
+6. Enter name, email, and password in the JSON content. Example are provided in below.
+7. Click send in Thunder Client.
+ 
+```
+URL path for registration:
+http://127.0.0.1:5000/registration
+```
+```
+Example JSON content:
+{
+    "name": "YOUR_NAME",
+    "email": "YOUR_NAME@email.com",
+    "password": "YOUR_PASSWORD"
+}
+```
+##### 4.1.2 Car API endpoints
+1. Prerequisites: The application must be running locally or from the Docker container. You must use Thunder Client extension or the browser.
+2. In Thunder Client select New Request and choose GET.
+3. Paste the URLs provided below in the URL field in Thunder Client and click send.
+4. In the browser copy and paste URL paths below and press enter.
+5. To view a specific car in the system choose the car by its id.
+6. Replace the <id?> in the URL path below with an available id from the car you want to view
+
+```
+Link to all cars:
+http://127.0.0.1:5000/cars
+```
+```
+Link to a car by its id:
+http://127.0.0.1:5000/cars/<id?>
+```
+
+##### 4.1.3 Reservation API endpoint
+1. Prerequisites: The application must be running locally or from the Docker container. You must use Thunder Client extension or another client extension.
+2. To create a new reservation use Thunder Client and make a New Request.
+3. Choose POST to create a new reservation.
+4. In Thunder Client enter the URL path for Create reservation.
+5. Go to body and select JSON.
+6. Enter TBD in the JSON content. Example are provided in below.
+7. Click send in Thunder Client.
+
+```
+Create reservation:
+http://127.0.0.1:5000//reservations
+```
+```
+Example JSON content:
+{
+    "TBD": ?,
+}
+```
+
+##### Update a reservation:
+1. Prerequisites: Must be logged in as admin. Read section ?
+2. To update a reservation use Thunder Client and make a New Request.
+3. Choose PATCH to update a reservation.
+4. In Thunder Client enter the URL path for Update reservation status.
+5. Enter TBD in the JSON content. Example are provided in below.
+6. Click send in Thunder Client.
+
+```
+Update reservation status (ADMIN ONLY):
+http://127.0.0.1:5000//reservations/<id?>
+```
+```
+Example JSON content:
+{
+    "TBD": ?,
+}
+```
+
+#### 4.2 Authenticate requests
+#### 4.3 Access protected resources
+1.First sign into firebase with the link below
+```
+Firebase login in Thunder client:
+https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=YOUR_API_KEI
+```
+
+#### 4.4 Use different roles
 
 ## 5 Limitations
 
