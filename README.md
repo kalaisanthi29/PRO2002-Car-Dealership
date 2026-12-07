@@ -23,7 +23,7 @@ Clearly describe:
 #### 1.2 Architectural decisions
 
 #### 1.3 Project file structure
-The project file structure is additional information to display where to put the files which is not included in the project. 
+The project file structure is additional information to display where to put the files that is not included in the project delivery. 
 ```
 * = Not included in commits or on github.
 PRO2002-Car-Dealership/
@@ -74,31 +74,34 @@ Explain clearly how to:
 #### 2.1 Install dependencies
 #### 2.2 Configure the environment
 ##### 2.2.1 Firebase set up
-1. First go to firebase console and create a new project
-2. In firebase go to Product categories-> Security-> Authentication
-3. Enable the Firebase Authentication and choose sign-in method Email and password
-4. In Project settings under service accounts, generate a private key for the admin SDK. Save the ServiceAccountKey.json in the folder auth.
-5. In project settings create a new web app. Create a new file called firebase_config.json and place into the folder auth. Copy the value generated form the new web app into the new file
+1. Visit https://firebase.google.com/
+2. Make an account or sign in with an existing account. 
+3. Visit https://console.firebase.google.com/ or go to Firebase console and create a new Firebase project. For example: car-dealership-api
+4. In firebase go to Product categories-> Security-> Authentication
+5. Enable the Firebase Authentication and choose sign-in method Email and password
+6. In Project settings under service accounts, generate a private key for the admin SDK. Save the ServiceAccountKey.json in the folder auth.
+7. In project settings create a new web app. Create a new file called firebase_config.json and place into the folder auth. Copy the value generated form the new web app into the new file
+
 #### 2.3 Initialize the database
 #### 2.4 Run the application locally
 #### 2.5 Run tests
 #### 2.6 Build and run using Docker
+1. Prerequisites: You must have Docker desktop installed and running.
+2. Open the terminal (CMD) and make sure you are in the root folder of the project.
+3. In the terminal, copy and paste the command below in the terminal to build the docker image.
+```
+docker build -t car-dealership-api .
+```
+1. To run the docker image enter the command below:
+```
+docker run -p 5000:5000 --name car-dealership-api car-dealership-api
+```
+1. If a running instance of a Docker image is run successfully, the application will be available to visit with the link below or used in Thunder client. 
+```
+Example:
+http://localhost:5000/
+```
 
-⚠️ These instructions must work exactly as described. During grading, this is the first thing that will be tested.
-
-### Setup and run instructions database (Old)
-1. Open terminal in VS Code and copy code
-```
-cd car_dealership_api\data\
-```
-1. In terminal copy code and run to create database
-```
-sqlite3 dealership.db < schema.sql
-```
-1. In terminal test database
-```
-sqlite3 dealership.db "SELECT * FROM users"
-```
 ## 3 Environment Configuration
 
 Environment Configuration (TODO)
@@ -193,7 +196,7 @@ Example reservation update JSON content:
 }
 ``` 
 
-#### 4.2 Access protected resources and Authenticate requests
+#### 4.2 Access protected resources and authenticate requests
 Prerequisites: The application must be running locally or from the Docker container. You must use Thunder Client extension or the browser. Firebase must be set up with the necessary project settings, files and configurations. Read section ?
 
 ##### First step: Get JWT token
