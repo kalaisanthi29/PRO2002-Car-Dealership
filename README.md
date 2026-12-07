@@ -3,14 +3,10 @@ For our assignment we have chosen to build the API-based backend system for the 
 The systems functionality is listed in section 1 Project Overview, alongside the architectural decisions.
 
 TODO:
-1. Fix get all cars to by name -Ole
-2. Types for reservation to have four options, change db res status, and add the endpoints for res - Shanti
-3. app.py home screen (not front-end) - Both
-4. Comments and docstrings - Both
-5. Architectural decisions, Environment Configuration and tests - Shanti
-6. Add __init__ -Both
-7. API Usage -Ole
-8. Possibility: start flask app with creating the db if it does not exists and insert some rows to the car table.
+
+1. app.py home screen (not front-end) - Both
+2. Comments and docstrings - Both
+3. Possibility: start flask app with creating the db if it does not exists and insert some rows to the car table.
 
 
 ## 1 Project Overview/Description
@@ -27,6 +23,7 @@ Clearly describe:
 #### 1.2 Architectural decisions
 
 #### 1.3 Project file structure
+The project file structure is additional information to display where to put the files which is not included in the project. 
 ```
 * = Not included in commits or on github.
 PRO2002-Car-Dealership/
@@ -53,49 +50,21 @@ PRO2002-Car-Dealership/
     │   ├── schema.sql
     │   └── user_data_access.py
     ├── models/
-    │   ├── __init__.py
-    │   ├── car.py
-    │   ├── registration_factory.py
-    │   ├── reservation.py
-    │   └── users.py
     ├── routes/
-    │   ├── __init__.py
-    │   ├── authentication_decorator.py
-    │   ├── car_routes.py
-    │   └── user_routes.py
     ├── services/
-    |   ├── __init__.py
-    |   ├── car_availability_observer.py    
-    |   ├── car_service.py
-    |   ├── reservation_service.py
-    |   └── user_registration_service.py
     ├── types/
-    |   ├── __init__.py
-    |   └── roles.py
     └── __init__.py
 └── testing/
     ├── integration/
     │   ├── __init__.py
     │   ├── auth/
-    |   |   ├── test_set_role_in_firebase_and_db.py
-    |   |   └── __init__.py
     │   ├── data/
-    |   |   └── __init__.py
     │   ├── routes/
-    |   |   ├── __init__.py
-    |   |   └── test_registration_endpoint.py
     │   └── db_test_helper.py
     ├── unit/
     │   ├── __init__.py
     │   ├── models/
-    |   |   ├──test_reservation.py
-    |   |   ├──test_users_model.py
-    |   |   └── __init__.py
     │   └─ services/
-    |      ├── __init__.py
-    |      ├── test_car_availability_observer.py
-    |      ├── test_car_service.py
-    |      └── test_reservation_service.py
     └────────────────────────    
 ```
 
@@ -143,8 +112,6 @@ Explain:
 ⚠️ Do NOT commit API keys or secrets to the repository. Provide instructions for how others can supply their own credentials.
 
 ## 4 API Usage
-
-Provide examples of how to:
 
 #### 4.1 Call key endpoints with example requests
 This section provides information on how to call all endpoints in the car dealership system.
@@ -224,11 +191,9 @@ Example reservation update JSON content:
 {
     "TBD": ?,
 }
-```
+``` 
 
-#### 4.2 Authenticate requests
-
-#### 4.3 Access protected resources
+#### 4.2 Access protected resources and Authenticate requests
 Prerequisites: The application must be running locally or from the Docker container. You must use Thunder Client extension or the browser. Firebase must be set up with the necessary project settings, files and configurations. Read section ?
 
 ##### First step: Get JWT token
@@ -259,7 +224,7 @@ Example login JSON content:
 4. Enter the id token you copied from step one into Bearer.
 5. Click send in Thunder Client.
 
-#### 4.4 Use different roles
+#### 4.3 Use different roles
 There are two main role in the car dealership system, which are admin and customer. 
 
 ##### How to use the customer role:
